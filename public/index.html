@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollama Web Client</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>Ollama Client</h2>
+            <div class="setting-group">
+                <label for="model-select">Model:</label>
+                <select id="model-select">
+                    <option value="">Loading models...</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label for="system-prompt">System Prompt:</label>
+                <textarea id="system-prompt" rows="4" placeholder="e.g., You are a helpful assistant..."></textarea>
+            </div>
+            <div class="setting-group">
+                <label class="toggle-label">
+                    <input type="checkbox" id="thinking-toggle">
+                    Enable Reasoning / Thinking
+                </label>
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <div id="chat-history" class="chat-history"></div>
+            
+            <div class="input-container">
+                <div class="file-preview" id="file-preview"></div>
+                <div class="input-box">
+                    <label for="file-upload" class="icon-btn" title="Upload Image (For Vision Models)">
+                        📎
+                    </label>
+                    <input type="file" id="file-upload" accept="image/*" hidden>
+                    <textarea id="message-input" placeholder="Message local AI..." rows="1"></textarea>
+                    <button id="send-btn" class="send-btn">↑</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
